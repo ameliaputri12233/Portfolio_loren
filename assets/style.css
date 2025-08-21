@@ -1,0 +1,912 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.logo {
+  height: 80px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px; 
+    margin: 0 auto;    
+    padding: 0 20px;   
+}
+
+/* =========================
+   HEADER
+========================= */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 50px;
+  background: white;
+  position: relative;
+  z-index: 100;
+}
+
+.navbar .logo {
+  flex: 1; 
+}
+
+.navbar .nav-center {
+  flex: 2; /* tengah */
+  display: flex;
+  justify-content: center;
+}
+
+.navbar .nav-right {
+  flex: 1; /* kanan */
+  display: flex;
+  justify-content: flex-end;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 8px 15px;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+/* Hover effect */
+.nav-menu li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #c18366;
+  transition: width 0.3s ease;
+}
+.nav-menu li a:hover {
+  color: #c18366;
+}
+.nav-menu li a:hover::after {
+  width: 100%;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  z-index: 1100;
+}
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background: black;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+/* =========================
+   Mobile Menu
+========================= */
+@media (max-width: 768px) {
+  .nav-menu {
+    position: fixed;
+    top: 100%; /* awalnya di bawah layar */
+    left: 0;
+    height: calc(100vh - 0px);
+    width: 100%;
+    flex-direction: column;
+    background: white;
+    gap: 20px;
+    padding: 80px 20px;
+    transition: top 0.5s ease, opacity 0.5s ease;
+    opacity: 0;
+    z-index: 105;
+  }
+
+  /* Aktif (slide up & fade in) */
+  .nav-menu.active {
+    top: 0;
+    opacity: 1;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  /* Animasi hamburger jadi panah */
+  .hamburger span {
+    transition: all 0.4s ease;
+  }
+
+  .hamburger.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+    width: 15px;
+  }
+
+  .hamburger.active span:nth-child(2) {
+    transform: rotate(-45deg);
+    width: 25px;
+  }
+
+  .hamburger.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(45deg);
+    width: 15px;
+  }
+}
+
+
+/* =========================
+    HERO
+========================= */
+.hero {
+    position: relative;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+    width: 100%;
+}
+
+/* Background foto + blur */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('img/download\ \(4\).jpeg') center/cover no-repeat;
+    filter: brightness(0.6) blur(3px);
+    z-index: -1;
+}
+
+.hero-content {
+    z-index: 1;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+/* =========================
+    ABOUT
+========================= */
+.helping {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px;
+    gap: 30px;
+}
+
+.help-text {
+    flex: 1.3;
+     font-size: 1.1rem; 
+    line-height: 1.8; 
+}
+
+.help-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+/* Frame polaroid utama */
+.help-image img {
+    max-width: 300px;
+    width: 300px;
+    background: white;
+    padding: 10px 10px 40px 10px;
+    border: 1px solid #ddd;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+    border-radius: 30px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+    z-index: 3;
+    object-fit: cover;
+}
+
+/* Efek tulisan di bawah foto */
+.help-image::after {
+    content: "Loren'z";
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    color: #c18366;
+    opacity: 0.8;
+    z-index: 4;
+}
+
+/* Foto tumpukan belakang */
+.help-image::before {
+    content: "";
+    position: absolute;
+    width: 90%;
+    height: calc(100% - 20px);
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg);
+    box-shadow: 0 8px 18px rgba(193, 131, 102, 0.3);
+    z-index: 1;
+}
+
+.help-image .layer {
+    content: "";
+    position: absolute;
+    width: 90%;
+    height: calc(100% - 20px);
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%) rotate(4deg);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+    z-index: 0;
+}
+
+/* Hover efek semua ikut terangkat */
+.help-image:hover img {
+    transform: rotate(-2deg) scale(1.03);
+    box-shadow: 0 20px 40px rgba(193, 131, 102, 0.5);
+}
+.section-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #c18366;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: #c18366;
+    margin: 8px auto 0;
+    border-radius: 2px;
+}
+
+/* Highlight nama */
+.highlight {
+    color: #c18366;
+    font-weight: bold;
+}
+
+/* Highlight skill */
+.highlight-skill {
+    background: #f2e2d5;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.help-text p {
+    background: #fff6f2;
+    padding: 15px;
+    border-left: 4px solid #c18366;
+    border-radius: 8px;
+    line-height: 1.6;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #c18366;
+    color: white;
+    text-decoration: none;
+    margin-top: 15px;
+    border-radius: 5px;
+}
+
+.btn--full:link,
+.btn--full:visited {
+  background-color: #c18366;
+  color: #fff;
+}
+
+.btn--full:hover,
+.btn--full:active {
+  background-color: #BCA88D;
+}
+
+/* =========================
+   SKILLS
+========================= */
+.digital {
+    text-align: center;
+    padding: 20px;
+    background: #f9f5f2;
+    border-radius: 12px;
+    margin: 40px auto;
+}
+
+.digital h2 {   
+    font-size: 2rem;
+    color: #c18366;
+    margin-bottom: 15px;  
+}
+
+.digital p {
+    max-width: 600px;
+    margin: 0 auto 40px;
+    color: #555;
+    line-height: 1.6;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 10px;
+}
+
+.skill-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    width: 200px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.skill-card img {
+    width: 50px;
+    height: 50px; 
+    display: block;
+    margin: 0 auto;
+    transform-origin: center center;
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.skill-card:hover img {
+    animation: shimmer 1s ease forwards, pulse 1.5s infinite ease-in-out;
+    filter: drop-shadow(0 0 10px rgba(193, 131, 102, 0.7));
+}
+
+/* Cahaya shimmer melintas */
+@keyframes shimmer {
+    0% { filter: drop-shadow(0 0 0 rgba(193, 131, 102, 0)); }
+    50% { filter: drop-shadow(0 0 12px rgba(193, 131, 102, 0.8)); }
+    100% { filter: drop-shadow(0 0 0 rgba(193, 131, 102, 0)); }
+}
+
+/* Efek berdenyut */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.skill-card h3 {
+    color: #c18366;
+    margin-bottom: 2px;
+}
+
+@media (max-width: 768px) {
+    .skill-card {
+        width: 45%;
+    }
+}
+
+@media (max-width: 500px) {
+    .skill-card {
+        width: 100%;
+    }
+}
+
+.section-title {
+    font-size: 2.2rem;
+    font-weight: bold;
+    position: relative;
+    display: inline-block;
+    color: #c18366;
+    margin-bottom: 20px;
+}
+
+.highlight-text {
+    font-size: 1.15rem;
+    font-weight: 200;
+    color: #000;
+    margin-top: 15px;
+    background: rgba(193, 131, 102, 0.1);
+    padding: 10px 15px;
+    border-left: 4px solid #c18366;
+    display: inline-block;
+    border-radius: 5px;
+}
+
+/* =========================
+   SERVICES
+========================= */
+.services {
+  text-align: center;
+  padding: 60px 20px;
+  background: #f9f5f2;
+  padding-top: 20px;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  color: #c18366;
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  font-size: 5srem;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.service-cards {
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  width: 600px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(193,131,102,0.3);
+}
+
+.card-image img {
+  width: 100%;
+  height: 500px; 
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+@media (max-width: 700px) {
+  .card-image img {
+    height: 300px; 
+  }
+}
+
+.card:hover .card-image img {
+  transform: scale(1.05);
+}
+
+.card-content {
+  padding: 25px;
+  text-align: left;
+}
+
+.card-content h3 {
+  margin: 0 0 15px;
+  color: #c18366;
+  font-size: 1.5rem;
+}
+
+.card-content p {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.card-content a {
+  font-weight: bold;
+  font-size: 1rem;
+  color: #c18366;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.card-content a:hover {
+  color: #a85c42;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .card {
+    width: 100%;
+  }
+
+  .card-image img {
+    height: 250px;
+  }
+}
+
+.highlight-text {
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: #333;
+  margin-bottom: 30px; 
+  background: rgba(193, 131, 102, 0.1);
+  padding: 10px 15px;
+  border-left: 4px solid #c18366;
+  display: inline-block;
+  border-radius: 5px;
+}
+
+/* =========================
+   WORK
+========================= */
+.work-section {
+  padding: 30px 20px;
+  background-color: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.section-subtitle {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 70px;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.work-card {
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative; 
+}
+
+.work-card:hover {
+  transform: translateY(-10px);
+}
+
+.work-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.4s ease;
+}
+
+.work-card:hover img {
+  transform: scale(1.08);
+  filter: brightness(1.1) drop-shadow(0 0 15px rgba(193, 131, 102, 0.6));
+}
+
+/* Efek shimmer cahaya */
+.work-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(193, 131, 102, 0.3),
+    transparent
+  );
+  transform: skewX(-25deg);
+}
+
+.work-card:hover::after {
+  animation: shimmer 1s ease forwards;
+}
+
+@keyframes shimmer {
+  100% {
+    left: 125%;
+  }
+}
+
+.work-info {
+  padding: 20px;
+  flex: 1;
+}
+
+.work-info h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.work-info p {
+  font-size: 16px;
+  color: #666;
+}
+
+.learn-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 16px;
+  background-color: #a85c42;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.learn-btn:hover {
+  background-color: #c18366;
+}
+
+/* =========================
+   QUOTES
+========================= */
+.quotes {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px;
+    flex-wrap: wrap;
+}
+
+.quote {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    animation: floatCard 2.5s ease-in-out infinite;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
+}
+
+/* Efek hover dengan cahaya */
+.quote:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(193, 131, 102, 0.3);
+    filter: drop-shadow(0 0 12px rgba(193, 131, 102, 0.6));
+    animation: shimmerGlow 1.2s infinite ease-in-out;
+}
+
+/* Animasi bergerak pelan (floating) */
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* Efek cahaya berdenyut */
+@keyframes shimmerGlow {
+    0%, 100% { filter: drop-shadow(0 0 6px rgba(193, 131, 102, 0.5)); }
+    50% { filter: drop-shadow(0 0 14px rgba(193, 131, 102, 0.8)); }
+}
+
+/* =========================
+   CONTACT
+========================= */
+.contact-section {
+  padding: 20px 20px;
+  background-color: #f2f2f2;
+  text-align: center;
+}
+
+.contact-section .contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 600px;
+  margin: 30px auto;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px 40px 12px 12px; 
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #c18366;
+  box-shadow: 0 0 8px rgba(160,82,45,0.4);
+  outline: none;
+}
+
+/* Icon decoration using pseudo-element */
+.contact-form input[name="name"]::before {
+  content: "👤";
+  position: absolute;
+  left: 12px;
+  top: 12px;
+}
+
+.contact-form input[name="email"]::before {
+  content: "✉";
+  position: absolute;
+  left: 12px;
+  top: 12px;
+}
+
+.contact-form textarea::before {
+  content: "📝";
+  position: absolute;
+  left: 12px;
+  top: 12px;
+}
+
+.contact-form button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #c18366;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.contact-form button:hover {
+  background-color: #BCA88D;
+}
+
+.contact-info {
+  margin-top: 30px;
+  font-size: 16px;
+  color: #555;
+}
+
+.contact-info a {
+  color: #c18366;
+  text-decoration: none;
+}
+
+.contact-info a:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer-modern {
+  background: #fff;
+  color: #333; 
+  font-family: 'Poppins', sans-serif;
+  padding: 20px;
+  border-top: 4px solid #c18366;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+  gap: 40px;
+}
+
+.footer-brand, 
+.footer-links, 
+.footer-contact {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-brand h3 {
+  font-size: 1.8rem;
+  color: #c18366;
+  margin-bottom: 10px;
+}
+
+.footer-links h4, 
+.footer-contact h4 {
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #c18366;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links ul li {
+  margin-bottom: 10px;
+}
+
+.footer-links ul li a {
+  color: #333;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links ul li a:hover {
+  color: #c18366;
+}
+
+.footer-contact p {
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+/* Ikon Sosial */
+.footer-social a {
+  display: inline-block;
+  margin-right: 12px;
+  transition: transform 0.3s ease;
+}
+
+.footer-social a img {
+  width: 22px;  
+  height: 22px;
+}
+
+.footer-social a:hover img {
+  transform: scale(1.2);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 0.9rem;
+  color: #333;
+  border-top: 2px solid #c18366;
+  padding-top: 15px;
+}
